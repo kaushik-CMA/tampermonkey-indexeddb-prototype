@@ -7,23 +7,24 @@
 // @match        https://epaper.navhindtimes.in/*
 // @require      https://raw.githubusercontent.com/kaushik-CMA/tampermonkey-indexeddb-prototype/main/src/modules/database.js
 // @require      https://raw.githubusercontent.com/kaushik-CMA/tampermonkey-indexeddb-prototype/main/src/modules/interface.js
+// @require      https://raw.githubusercontent.com/kaushik-CMA/tampermonkey-indexeddb-prototype/main/src/modules/events.js
 // @grant        none
 // ==/UserScript==
 
 (function () {
     'use strict';
 
-    console.log('[Main] Starting application');
-
     const app = globalThis.TMProto;
 
-    if (!app?.database || !app?.interface) {
-        console.error('[Main] Required modules unavailable');
+    if (!app?.events || !app?.database || !app?.interface) {
+        console.error('[Main] Missing modules');
         return;
     }
 
-    console.log('[Main] All modules loaded');
+    console.log('[Main] Initializing application');
 
-    app.interface.initialize(app.database);
+    app.database.initialize(app.events);
+
+    app.interface.initialize(app.events);
 
 })();
