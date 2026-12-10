@@ -1,28 +1,35 @@
+# TM Modular Prototype
 
-# Tampermonkey IndexedDB Prototype
+A modular Tampermonkey userscript prototype exploring event-driven architecture and browser storage.
 
-A small experimental project exploring:
+## Installation
 
-- Modular JavaScript architecture in Tampermonkey
-- Multiple JavaScript file loading using @require
-- IndexedDB browser storage
-- CRUD operations
-- Persistent client-side storage
+1. Install [Tampermonkey](https://www.tampermonkey.net/).
+2. Open the userscript below.
+3. Review the script and click **Install**.
+
+### [Install TM Modular Prototype](https://raw.githubusercontent.com/kaushik-CMA/tampermonkey-indexeddb-prototype/main/tampermonkey-indexeddb-prototype.user.js)
+
+## Features
+
+- Modular JavaScript architecture
+- Event-driven communication between modules
+- IndexedDB integration (planned)
 
 ## Project Structure
 
 ```text
 src/
-├── modules/
-│   ├── database.js
-│   └── interface.js
-└── main.user.js
+└── modules/
+    ├── events.js
+    ├── database.js
+    └── interface.js
+
+tampermonkey-indexeddb-prototype.user.js
+README.md
 ```
 
-## Current Status
+## Development
 
-- [ ] Project initialized
-- [ ] Modular script loading
-- [ ] IndexedDB initialization
-- [ ] CRUD operations
-- [ ] Vite integration
+The userscript entry point loads independent JavaScript modules through Tampermonkey's `@require` directive.
+
